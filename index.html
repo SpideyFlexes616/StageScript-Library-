@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StageScript Library</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+header {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    border-bottom: 1px solid #ccc;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    top: 0;
+}
+
+.modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 25px;
+    width: 70%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    float: right;
+    font-size: 22px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<header>🎭 StageScript Library</header>
+
+<div class="container" id="plays"></div>
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closePlay()">&times;</span>
+<div id="playContent"></div>
+</div>
+</div>
+
+<script>
+
+function createLongPlay(title, genre){
+return {
+title: title,
+desc: genre + " • 3 actors • Full scene",
+script: `
+<h2>${title}</h2>
+<p><strong>Characters:</strong> A, B, C</p>
+
+<h3>ACT 1</h3>
+<p><em>A quiet setting. Something feels off.</em></p>
+
+<p><strong>A:</strong> We shouldn’t be here.</p>
+<p><strong>B:</strong> Then why are we?</p>
+<p><strong>C:</strong> Because leaving isn’t an option anymore.</p>
+
+<p><strong>A:</strong> That’s what you said last time.</p>
+<p><strong>B:</strong> And we made it out.</p>
+<p><strong>A:</strong> Barely.</p>
+
+<p><em>Pause.</em></p>
+
+<p><strong>C:</strong> Look, we don’t have time to doubt everything.</p>
+<p><strong>B:</strong> Then give us something to believe in.</p>
+
+<h3>ACT 2</h3>
+
+<p><strong>A:</strong> Alright. We move together. No splitting up.</p>
+<p><strong>B:</strong> Finally, something that makes sense.</p>
+<p><strong>C:</strong> And we stay alert. No mistakes.</p>
+
+<p><strong>A:</strong> What happens if something goes wrong?</p>
+<p><strong>B:</strong> Then we deal with it.</p>
+<p><strong>A:</strong> That’s not a plan.</p>
+
+<p><strong>C:</strong> It’s the only one we’ve got.</p>
+
+<p><em>Tension builds.</em></p>
+
+<p><strong>B:</strong> You don’t trust this, do you?</p>
+<p><strong>A:</strong> I don’t trust how quiet it is.</p>
+
+<p><strong>C:</strong> Quiet doesn’t mean safe.</p>
+
+<h3>ACT 3</h3>
+
+<p><strong>B:</strong> Enough. We either do this or we don’t.</p>
+
+<p><em>Silence. They look at each other.</em></p>
+
+<p><strong>A:</strong> …I’m in.</p>
+<p><strong>C:</strong> Same.</p>
+
+<p><strong>B:</strong> Then we finish this together.</p>
+
+<p><em>They move forward as one.</em></p>
+
+<p><strong>End Scene</strong></p>
+`
+};
+}
+
+const plays = [
+
+{
+title:"3 Spiders",
+desc:"Action • 3 actors • Teamwork",
+script:`
+<h2>3 Spiders</h2>
+<p><strong>Characters:</strong> Spider 1, Spider 2, Spider 3</p>
+<p><strong>Spider 1:</strong> What is going on out there? i keep yelling at you Peter 2 Peter 2 Peter 2!.</p>
+<p><strong>Spider 2:</strong>  I know, but I thought you were Peter 2.</p>
+<p><strong>Spider 3:</strong> What? I'm not Peter 2!</p>
+
+<p><strong>Spider 1:</strong> Stop arguing, both of you, and listen to peter 1! Look, we're clearly not very good at this!/p>
+<p><strong>Spider 2:</strong>I know I know, we suck! I, I don't know how to work as a team!.</p>
+<h3>ACT 1</h3>
+<p><strong>Spider 1:</strong> Me neither.</p>
+<p><strong>Spider 2:</strong> Well I do. I have been in a team, okay? I don't want to brag, but, I will. I was in the Avengers!</p>
+<p><strong>Spider 3:</strong> The Avengers?</p>
+<p><strong>Spider 1:</strong> Yeah.</p>
+<p><strong>Spider 2:</strong> That's great!</p>
+<p><strong>Spider 3:</strong> Thank you!</p>
+<p><strong>Spider 1:</strong> What is that?</p>
+<p><strong>Spider 2:</strong> ...Wait you don't have the Avengers?</p>
+<p><strong>Spider 3:</strong> Is, is that a band? Are you in a band?</p>
+<p><strong>Spider 1:</strong> No, I'm not in a band! No, the Avengers is, um, Earth's mightiest...</p>
+<p><strong>Spider 2:</strong> How's this helping?</p>
+<p><strong>Spider 3:</strong> Look, it's not important! All we gotta do is focus, trust your tingle, and coordinate our attacks, okay?</p>
+<p><strong>Spider 1:</strong> [Eyes closed] Yes, okay.</p>
+<p><em>[Opens eyes and points at Spider 1]</em></p>
+<p><strong>Spider 1:</strong> Let's pick one target!</p>
+<p><strong>Spider 2:</strong> [Points back] Right!</p>
+<p><strong>Spider 3:</strong> [Points at both other Spiders] And we take them off the board one at a time!</p>
+<p><strong>Spider 1:</strong> Now you got it! Okay</p>
+<p><em>[points to himself]</em></p>
+<p><strong>Spider 1:</strong> Spider 1!</p>
+<p><strong>Spider 2:</strong> Spider 2!</p>
+<p><strong>Spider 3:</strong> [to himself] Spider 2.</p>
+<p><strong>Spider 1:</strong> [Points to Spider 3] Spider 3!</p>
+<p><strong>Spider 2:</strong> [Waves his hands] Spider 3!</p>
+<p><strong>Spider 3:</strong> All right! Let's do this!</p>
+<p><strong>Spider 1:</strong> Wait wait wait wait wait!</p>
+<p><em>[Grabs both the other Spiders by the shoulder]</em></p>
+<p><strong>Spider 2:</strong> I love you guys!</p>
+<p><strong>Spider 1, Spider 3:</strong> ...Thank you.</p>
+<p><strong>Spider 1:</strong> All right, let's do this!</p>
+
+`
+},
+
+// Add other random plays
+createLongPlay("Shadows in the Hall", "Drama"),
+createLongPlay("The Final Bell", "School Drama"),
+createLongPlay("Echoes of Midnight", "Thriller"),
+createLongPlay("The Empty Room", "Mystery"),
+createLongPlay("Before the Fall", "Drama"),
+createLongPlay("Hallway Secrets", "School"),
+createLongPlay("The Last Warning", "Suspense"),
+createLongPlay("Broken Signals", "Sci-Fi"),
+createLongPlay("The Quiet Truth", "Drama"),
+createLongPlay("After the Noise", "Emotional"),
+createLongPlay("The Third Choice", "Conflict"),
+createLongPlay("Unfinished Plans", "Drama"),
+createLongPlay("The Turning Point", "Serious"),
+createLongPlay("Hidden Lines", "Mystery")
+
+];
+
+// render
+const container = document.getElementById("plays");
+
+plays.forEach(play => {
+const card = document.createElement("div");
+card.className = "card";
+card.innerHTML = `<b>${play.title}</b><br>${play.desc}`;
+card.onclick = () => openPlay(play);
+container.appendChild(card);
+});
+
+function openPlay(play){
+document.getElementById("modal").style.display = "block";
+document.getElementById("playContent").innerHTML = play.script;
+}
+
+function closePlay(){
+document.getElementById("modal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
